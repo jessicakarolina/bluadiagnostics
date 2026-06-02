@@ -151,6 +151,6 @@ Detalhes e leitura crítica dos números: `docs/relatorio_final.md`.
 
 ## Entregáveis
 
-- Vídeo de demonstração (≤ 5 min): _inserir link do YouTube (não listado)_
-- Repositório GitHub: _inserir link_
+- Vídeo de demonstração:
+- Repositório GitHub: 
 - Relatório técnico: `docs/relatorio_final.md`
