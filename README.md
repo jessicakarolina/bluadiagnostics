@@ -152,5 +152,5 @@ Detalhes e leitura crítica dos números: `docs/relatorio_final.md`.
 ## Entregáveis
 
 - Vídeo de demonstração:
-- Repositório GitHub: 
+- Repositório GitHub: https://github.com/jessicakarolina/bluadiagnostics
 - Relatório técnico: `docs/relatorio_final.md`
