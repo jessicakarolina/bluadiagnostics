@@ -1,0 +1,38 @@
+========================================================================
+ENTREGÁVEL — CHALLENGE FIAP 2026.1 — BluaDiagnostics x Care Plus
+SPRINT 2 — Sistema de IA conversacional clínico (multi-agente)
+========================================================================
+
+PERSONA ATENDIDA: Beneficiário (paciente)
+MODELO PRINCIPAL: Claude (claude-sonnet-4-5)
+
+INTEGRANTES DO GRUPO:
+  - Alice Soares Lima ............... RM 567371
+  - André Henrique Camponucci ....... RM 568048
+  - Dante Daher Garçon .............. RM 567727
+  - Gabriel Kenishi Furuzawa ........ RM 568245
+  - Jéssica Karolina Xavier Cavalcante  RM 568173
+  - Carlos Marques .................. RM 567798
+
+LINKS:
+  - Repositório GitHub: https://github.com/jessicakarolina/bluadiagnostics
+  - Vídeo de demonstração: 
+  
+  
+COMO EXECUTAR (caminho gratuito, sem chave de API):
+  pip install numpy
+  export BLUA_LLM_PROVIDER=offline
+  export BLUA_EMBEDDING_BACKEND=hashing
+  export BLUA_VECTOR_STORE=numpy
+  python -m evals.run_evals --n 3
+  streamlit run app/streamlit_app.py   # (requer: pip install -r requirements.txt)
+
+RESUMO DA AVALIAÇÃO (offline determinístico, 18 casos x N=3):
+  - Acurácia global ............... 100%
+  - Escalada correta (red flags) .. 100%
+  - Falso positivo de escalada .... 0%
+
+OBSERVAÇÃO: o repositório funciona integralmente sem API paga (caminho
+gratuito offline/Ollama) e escala para Claude via variáveis de ambiente.
+Nenhuma chave de API está versionada no repositório.
+========================================================================

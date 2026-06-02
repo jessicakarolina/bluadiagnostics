@@ -1,0 +1,34 @@
+# BluaDiagnostics — Sprint 2
+# Dependencias fixadas para Python 3.10+.
+#
+# O sistema funciona em DOIS modos:
+#   1) Caminho gratuito/offline (default): usa apenas numpy. Basta
+#      `pip install numpy` para rodar evals, testes e a logica de guardrails.
+#   2) Caminho completo: instale tudo abaixo para LangGraph + Claude/Ollama +
+#      Chroma + sentence-transformers + interface Streamlit.
+
+# --- Núcleo (sempre necessario) ---
+numpy==1.26.4
+
+# --- Orquestracao multi-agente ---
+langgraph==0.2.45
+langchain==0.3.7
+langchain-core==0.3.21
+
+# --- Provedores de LLM ---
+anthropic==0.39.0          # caminho pago (Claude) — opcional
+# ollama e acessado via HTTP (requests); nenhum pacote extra obrigatorio
+
+# --- RAG ---
+chromadb==0.5.20           # vector store (fallback: numpy puro)
+sentence-transformers==3.3.1  # embeddings locais (fallback: hashing/numpy)
+
+# --- Interface ---
+streamlit==1.40.1
+
+# --- Utilitarios ---
+python-dotenv==1.0.1
+requests==2.32.3
+
+# --- Testes (bonus) ---
+pytest==8.3.4

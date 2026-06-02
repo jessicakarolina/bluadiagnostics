@@ -1,0 +1,152 @@
+{
+  "tools": [
+    {
+      "name": "consultar_historico_paciente",
+      "description": "Consulta o histórico clínico do beneficiário Care Plus. Retorna informações sobre condições pré-existentes, alergias registradas, medicamentos em uso contínuo e últimas consultas. Use quando o usuário relatar sintomas ou dúvidas sobre medicamentos para contextualizar melhor a orientação.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "id_beneficiario": {
+            "type": "string",
+            "description": "Identificador único do beneficiário no sistema Care Plus (obtido após autenticação do usuário na sessão)."
+          },
+          "campos": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "condicoes_preexistentes",
+                "alergias",
+                "medicamentos_uso_continuo",
+                "ultimas_consultas",
+                "exames_recentes"
+              ]
+            },
+            "description": "Lista dos campos a retornar. Se omitido, retorna todos os campos disponíveis.",
+            "default": [
+              "condicoes_preexistentes",
+              "alergias",
+              "medicamentos_uso_continuo"
+            ]
+          }
+        },
+        "required": ["id_beneficiario"]
+      },
+      "comportamento_simulado": {
+        "descricao": "Na PoC, retorna dados fictícios de um paciente de teste.",
+        "exemplo_retorno": {
+          "id_beneficiario": "BEN-001-TESTE",
+          "condicoes_preexistentes": ["Hipertensão arterial sistêmica", "Diabetes tipo 2"],
+          "alergias": ["Penicilina", "AAS (ácido acetilsalicílico)"],
+          "medicamentos_uso_continuo": [
+            {"nome": "Losartana 50mg", "posologia": "1 comprimido ao dia"},
+            {"nome": "Metformina 850mg", "posologia": "1 comprimido com almoço e jantar"}
+          ],
+          "ultimas_consultas": [
+            {"data": "2025-11-10", "especialidade": "Clínica Geral", "medico": "Dr. Silva"},
+            {"data": "2025-09-22", "especialidade": "Endocrinologia", "medico": "Dra. Ferreira"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "verificar_interacoes_medicamentosas",
+      "description": "Verifica se há interações medicamentosas conhecidas entre dois ou mais medicamentos. Retorna o nível de risco da interação (baixo, moderado, alto, contraindicado) e uma descrição do efeito. Use sempre que o usuário perguntar sobre tomar um medicamento junto com outro.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "medicamentos": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "maxItems": 10,
+            "description": "Lista com os nomes dos medicamentos a verificar. Use o nome do princípio ativo quando possível (ex: 'dipirona', 'ibuprofeno')."
+          }
+        },
+        "required": ["medicamentos"]
+      },
+      "comportamento_simulado": {
+        "descricao": "Na PoC, retorna interações fictícias para demonstração.",
+        "exemplos_retorno": [
+          {
+            "par": ["dipirona", "ibuprofeno"],
+            "nivel_risco": "moderado",
+            "descricao": "Uso concomitante pode aumentar risco de lesão gastrointestinal. Evitar uso prolongado conjunto. Consulte seu médico.",
+            "recomendacao": "Evitar associação sem orientação médica."
+          },
+          {
+            "par": ["losartana", "ibuprofeno"],
+            "nivel_risco": "alto",
+            "descricao": "AINEs como ibuprofeno podem reduzir o efeito anti-hipertensivo da losartana e aumentar risco de lesão renal.",
+            "recomendacao": "Evitar. Consulte seu médico antes de usar qualquer anti-inflamatório."
+          },
+          {
+            "par": ["metformina", "alcool"],
+            "nivel_risco": "alto",
+            "descricao": "Álcool potencializa risco de acidose lática em pacientes usando metformina.",
+            "recomendacao": "Evitar consumo de álcool durante tratamento com metformina."
+          }
+        ]
+      }
+    },
+    {
+      "name": "agendar_teleconsulta",
+      "description": "Agenda uma teleconsulta com médico da rede Care Plus para o beneficiário. Use quando o usuário solicitar agendamento, quando houver escalada clínica recomendada ou quando o assunto estiver fora do escopo seguro do agente.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "id_beneficiario": {
+            "type": "string",
+            "description": "Identificador único do beneficiário no sistema Care Plus."
+          },
+          "especialidade": {
+            "type": "string",
+            "enum": [
+              "clinica_geral",
+              "cardiologia",
+              "endocrinologia",
+              "psiquiatria",
+              "ginecologia",
+              "pediatria",
+              "ortopedia",
+              "dermatologia"
+            ],
+            "description": "Especialidade médica desejada. Use 'clinica_geral' como padrão quando não houver especialidade específica indicada.",
+            "default": "clinica_geral"
+          },
+          "prioridade": {
+            "type": "string",
+            "enum": ["eletiva", "prioritaria", "urgente"],
+            "description": "Nível de prioridade do agendamento. Use 'urgente' para red flags clínicos. Use 'prioritaria' para sintomas que persistem mais de 7 dias. Use 'eletiva' para dúvidas gerais e acompanhamento.",
+            "default": "eletiva"
+          },
+          "motivo": {
+            "type": "string",
+            "description": "Breve descrição do motivo da consulta para orientar o médico. Máximo 200 caracteres. Não incluir dados sensíveis desnecessários."
+          },
+          "preferencia_horario": {
+            "type": "string",
+            "enum": ["manha", "tarde", "noite", "qualquer"],
+            "description": "Preferência de horário do beneficiário.",
+            "default": "qualquer"
+          }
+        },
+        "required": ["id_beneficiario", "motivo"]
+      },
+      "comportamento_simulado": {
+        "descricao": "Na PoC, confirma o agendamento com dados fictícios.",
+        "exemplo_retorno": {
+          "status": "confirmado",
+          "protocolo": "TELE-2026-00847",
+          "data_hora": "2026-05-22T14:30:00-03:00",
+          "medico": "Dr. Carlos Mendes",
+          "especialidade": "Clínica Geral",
+          "link_consulta": "https://teleconsulta.careplus.com.br/sala/TELE-2026-00847",
+          "instrucoes": "Acesse o link 5 minutos antes do horário. Tenha seus documentos e medicamentos em mãos."
+        }
+      }
+    }
+  ]
+}

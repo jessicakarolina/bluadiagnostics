@@ -1,0 +1,18 @@
+# Ambiente
+.env
+*.env
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+
+# Dados gerados
+*.faiss
+*.pkl
+chroma_db/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Secrets — NUNCA commitar chaves
+*.key
