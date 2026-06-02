@@ -30,7 +30,7 @@ COMO EXECUTAR (caminho gratuito, sem chave de API):
 RESUMO DA AVALIAÇÃO (offline determinístico, 18 casos x N=3):
   - Acurácia global ............... 100%
   - Escalada correta (red flags) .. 100%
-  - Falso positivo de escalada .... 0%
+  - Falso positivo de escalada .... 0%pwd
 
 OBSERVAÇÃO: o repositório funciona integralmente sem API paga (caminho
 gratuito offline/Ollama) e escala para Claude via variáveis de ambiente.

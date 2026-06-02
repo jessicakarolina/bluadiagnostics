@@ -98,7 +98,7 @@ class AnthropicLLM(BaseLLM):
             try:
                 from google.colab import userdata  # type: ignore
 
-                api_key = userdata.get("fiap-sprint1") or userdata.get("ANTHROPIC_API_KEY")
+                api_key = userdata.get("fiap-challenge2") or userdata.get("fiap-sprint1") or userdata.get("ANTHROPIC_API_KEY")
             except Exception:
                 api_key = None
         if not api_key:
@@ -113,7 +113,6 @@ class AnthropicLLM(BaseLLM):
             "model": LLM.anthropic_model,
             "max_tokens": LLM.max_tokens,
             "temperature": LLM.temperature,
-            "top_p": LLM.top_p,
             "system": system,
             "messages": mensagens,
         }
