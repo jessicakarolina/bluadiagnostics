@@ -16,7 +16,7 @@ INTEGRANTES DO GRUPO:
 
 LINKS:
   - Repositório GitHub: https://github.com/jessicakarolina/bluadiagnostics
-  - Vídeo de demonstração: 
+  - Vídeo de demonstração: https://youtu.be/6NEyaJorjyk?si=CAsYKukoONYseqPn
   
   
 COMO EXECUTAR (caminho gratuito, sem chave de API):
